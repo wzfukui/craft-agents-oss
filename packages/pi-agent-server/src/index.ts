@@ -1121,19 +1121,22 @@ function handleSessionEvent(event: AgentSessionEvent): void {
           (c) => c.type === 'toolCall' && c.name && isPrefetchableTool(c.name),
         );
         if (prefetchableToolCalls.length >= 2) {
-          debugLog(`Prefetching ${prefetchableToolCalls.length} parallel ${prefetchableToolCalls[0].name} calls`);
-          for (const tc of prefetchableToolCalls) {
-            const requestId = `prefetch-${tc.id}`;
-            const promise = new Promise<{ content: string; isError: boolean }>((resolve) => {
-              pendingToolExecutions.set(requestId, { resolve });
-            });
-            send({
-              type: 'tool_execute_request',
-              requestId,
-              toolName: tc.name!,
-              args: (tc.arguments ?? {}) as Record<string, unknown>,
-            });
-            prefetchCache.set(tc.id!, promise);
+          const firstPrefetchableToolCall = prefetchableToolCalls[0];
+          if (firstPrefetchableToolCall) {
+            debugLog(`Prefetching ${prefetchableToolCalls.length} parallel ${firstPrefetchableToolCall.name} calls`);
+            for (const tc of prefetchableToolCalls) {
+              const requestId = `prefetch-${tc.id}`;
+              const promise = new Promise<{ content: string; isError: boolean }>((resolve) => {
+                pendingToolExecutions.set(requestId, { resolve });
+              });
+              send({
+                type: 'tool_execute_request',
+                requestId,
+                toolName: tc.name!,
+                args: (tc.arguments ?? {}) as Record<string, unknown>,
+              });
+              prefetchCache.set(tc.id!, promise);
+            }
           }
         }
       }

@@ -1,6 +1,6 @@
 import { debug } from "../utils/debug";
 
-const VERSIONS_URL = 'https://agents.craft.do/electron';
+const VERSIONS_URL = 'https://github.com/wzfukui/prajna-agents-oss/releases/latest/download';
 
 export async function getLatestVersion(): Promise<string | null> {
     try {

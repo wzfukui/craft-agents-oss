@@ -359,7 +359,7 @@ export function createWebFetchTool(
       try {
         response = await fetch(url, {
           headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; CraftAgent/1.0)',
+            'User-Agent': 'Mozilla/5.0 (compatible; Prajna/1.0)',
             Accept:
               'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           },
@@ -385,8 +385,7 @@ export function createWebFetchTool(
 
       const contentType = (response.headers.get('content-type') || '')
         .toLowerCase()
-        .split(';')[0]
-        .trim();
+        .split(';')[0]?.trim() ?? '';
 
       // Binary content types — stream with size limit
       if (contentType === 'application/pdf') {

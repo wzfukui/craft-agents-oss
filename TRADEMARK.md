@@ -26,7 +26,7 @@ The Craft Agents source code is licensed under the Apache License 2.0. You are f
 You may make accurate, factual statements about your relationship to the project:
 
 - "Based on Craft Agents"
-- "Built with Craft Agents technology"
+- "Based on craft-Agents-oss"
 - "Compatible with Craft Agents"
 - "Fork of Craft Agents"
 
